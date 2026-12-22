@@ -15,7 +15,7 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-          - os: macos-latest
+          - os: macos-15-intel # macos-latest (Apple chips) was out of capacity; this also runs the tests on Intel
             args: --target universal-apple-darwin # one file for Intel and Apple chips
     runs-on: ${{ matrix.os }}
     steps:
