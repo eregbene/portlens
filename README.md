@@ -20,15 +20,18 @@ Written in Rust, for Windows first.</p>
 
 ## Install
 
-There is no release yet. To build it you need [Rust](https://rustup.rs) and [Node.js](https://nodejs.org):
+Download it from the [latest release](https://github.com/eregbene/portlens/releases/latest).
+
+- **Windows (64-bit):** run the `-setup.exe` file. It is not code-signed, so Windows may show a SmartScreen warning.
+- **Mac (untested):** the `.dmg` is for Apple chips only and does not run on Intel Macs. GitHub Actions builds it, but the app has not been tried on a Mac yet. It is not notarized, so macOS may refuse to open it.
+
+To build it yourself you need [Rust](https://rustup.rs) and [Node.js](https://nodejs.org):
 
 ```
 npx @tauri-apps/cli@2 build
 ```
 
-The installer appears in `target/release/bundle`. It is not code-signed, so Windows may show a SmartScreen warning.
-
-**Mac:** the code is written to support it and GitHub Actions is set up to build it, but it has not been tested on a Mac yet.
+The installer appears in `target/release/bundle`.
 
 ## Command line
 
