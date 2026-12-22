@@ -13,18 +13,31 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        include:
+          - os: windows-latest
+          - os: macos-15-intel # macos-latest (Apple chips) was out of capacity; this also runs the tests on Intel
+            args: --target universal-apple-darwin # one file for Intel and Apple chips
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - run: cargo test -p portlens --locked
-      - run: npx -y @tauri-apps/cli@2 build
+      - if: runner.os == 'macOS'
+        run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: npx -y @tauri-apps/cli@2 build ${{ matrix.args }}
       - uses: actions/upload-artifact@v4
         with:
           name: portlens-${{ matrix.os }}
           path: |
             target/release/bundle/nsis/*.exe
-            target/release/bundle/dmg/*.dmg
+            target/universal-apple-darwin/release/bundle/dmg/*.dmg
+      # For trying the finder on a real Intel Mac over SSH. Not part of a release.
+      - if: runner.os == 'macOS'
+        run: cargo build -p portlens --release --locked --target x86_64-apple-darwin
+      - if: runner.os == 'macOS'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-cli-intel-mac
+          path: target/x86_64-apple-darwin/release/portlens
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -35,6 +48,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
+          pattern: portlens-*
           merge-multiple: true
           path: dist
       - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes $(find dist -type f)
