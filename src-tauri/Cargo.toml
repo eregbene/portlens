@@ -1,0 +1,15 @@
+[package]
+name = "portlens-app"
+description = "See which project is using each port, and stop it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+portlens = { path = "../core" }
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"

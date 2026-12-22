@@ -1,0 +1,8 @@
+{
+  "app": {
+    "windows": [
+      { "label": "main", "title": "PortLens", "width": 720, "height": 600, "minWidth": 420, "minHeight": 320,
+        "additionalBrowserArgs": "--remote-debugging-port=9377" }
+    ]
+  }
+}
